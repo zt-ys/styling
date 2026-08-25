@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="eyebrow">AI STYLIST</view><view class="title">今日穿搭灵感</view><view class="subtitle">{{weather.city}} · {{weather.text}} {{weather.temp}}℃</view>
+  <scroll-view scroll-x class="occasion-row"><view wx:for="{{occasions}}" wx:key="*this" class="pill {{occasion===item?'active':''}}" data-value="{{item}}" bindtap="chooseOccasion">{{item}}</view></scroll-view>
+  <view wx:if="{{!outfits.length}}" class="card empty">可搭配单品不足，请先添加适合当前季节的上装、下装和鞋履。</view>
+  <block wx:if="{{outfits.length}}">
+    <view class="mode-switch"><view class="mode {{mode==='collage'?'on':''}}" data-mode="collage" bindtap="setMode">单品拼贴</view><view class="mode {{mode==='avatar'?'on':''}}" data-mode="avatar" bindtap="setMode">数字试穿</view></view>
+    <view class="card outfit-card">
+      <view class="row between"><view class="match">MATCH {{outfits[selected].score}}%</view><view class="range">{{outfits[selected].range}}</view></view>
+      <view wx:if="{{mode==='collage'}}" class="collage">
+        <view wx:for="{{outfits[selected].items}}" wx:key="id" class="garment {{item.category}}" data-id="{{item.id}}" bindtap="toggleLock"><view class="lock">{{lockedMap[item.id]?'🔒':''}}</view><view class="emoji">{{item.emoji}}</view><view class="gname">{{item.name}}</view></view>
+      </view>
+      <view wx:else class="model-stage">
+        <image wx:if="{{profile.avatarGenerated && profile.avatarPhotos.front}}" class="real-person" src="{{profile.avatarPhotos.front}}" mode="aspectFit"/>
+        <view wx:if="{{profile.avatarGenerated && profile.avatarPhotos.front}}" class="tryon-overlay"><view class="overlay-top">{{outfits[selected].items[0].emoji}}</view><view class="overlay-bottom">{{outfits[selected].items[1].emoji}}</view></view>
+        <view wx:else class="model"><view class="head">🙂</view><view class="neck"></view><view class="torso" style="background:{{outfits[selected].items[0].color==='海军蓝'?'#34465f':'#e8dfcc'}}"></view><view class="legs"><view></view><view></view></view><view class="shoes">◢　◣</view></view>
+        <view class="preview-note">示意整体配色与轮廓，不作为尺码判断</view>
+      </view>
+      <view class="reason">✦ {{outfits[selected].reason}}</view>
+    </view>
+    <view class="dots"><view wx:for="{{outfits}}" wx:key="id" class="dot {{selected===index?'active-dot':''}}" data-index="{{index}}" bindtap="selectCard"></view></view>
+    <view class="actions"><button class="round" data-type="dislike" bindtap="feedback">×</button><button class="primary main" bindtap="record">今天穿这套</button><button class="round" data-type="favorite" bindtap="feedback">♡</button></view>
+    <button class="secondary regen" bindtap="generate">换一批搭配</button>
+    <view wx:if="{{disliked}}" class="dislike-box">已记录反馈：系统会减少相似颜色与风格组合。</view>
+  </block>
+</view>

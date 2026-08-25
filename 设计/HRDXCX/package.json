@@ -1,0 +1,6 @@
+{
+  "name": "dada-ai-wardrobe",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node tests/recommender.test.js" }
+}

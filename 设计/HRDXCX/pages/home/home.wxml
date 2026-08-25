@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="row between head">
+    <view><view class="eyebrow">GOOD MORNING</view><view class="title">你好，{{profile.name}}</view></view>
+    <view class="avatar">🙂</view>
+  </view>
+
+  <view class="card weather">
+    <view><view class="weather-city">{{weather.city}} · {{weather.text}}</view><view class="weather-temp">{{weather.temp}}°</view><view class="subtitle">{{weather.low}}° / {{weather.high}}° · 适合轻薄叠穿</view></view>
+    <view class="weather-icon">{{weather.icon}}</view>
+  </view>
+
+  <view class="hero-card">
+    <view class="eyebrow light">TODAY'S LOOK</view>
+    <view class="hero-title">今天穿什么，<br/>交给搭搭。</view>
+    <view class="hero-copy">已从 {{itemCount}} 件单品中，结合天气与偏好准备搭配。</view>
+    <button class="hero-button" bindtap="quickRecommend">为我搭一套 <text>→</text></button>
+    <view class="shape one"></view><view class="shape two"></view>
+  </view>
+
+  <view class="row between section-head"><view class="section-title">快捷入口</view><view class="link" data-url="/pages/wardrobe/wardrobe" bindtap="go">查看衣橱</view></view>
+  <view class="quick-grid">
+    <view class="quick card" data-url="/pages/add-item/add-item" bindtap="go"><view class="quick-icon peach">＋</view><view class="quick-title">添加单品</view><view class="quick-copy">拍照智能识别</view></view>
+    <view class="quick card" data-url="/pages/outfits/outfits" bindtap="go"><view class="quick-icon green">✦</view><view class="quick-title">搭配灵感</view><view class="quick-copy">天气 · 场合 · AI</view></view>
+    <view class="quick card" data-url="/pages/calendar/calendar" bindtap="go"><view class="quick-icon lilac">□</view><view class="quick-title">穿搭日历</view><view class="quick-copy">避免重复穿搭</view></view>
+    <view class="quick card" data-url="/pages/profile/profile" bindtap="go"><view class="quick-icon sand">◉</view><view class="quick-title">我的形象</view><view class="quick-copy">调整数字模特</view></view>
+  </view>
+
+  <view wx:if="{{today}}" class="card worn"><view class="row between"><view><view class="eyebrow">TODAY</view><view class="section-title">今日已记录穿搭</view></view><view class="check">✓</view></view></view>
+</view>

@@ -1,0 +1,11 @@
+<view class="page">
+  <view class="eyebrow">OUTFIT DIARY</view><view class="title">穿搭日历</view><view class="subtitle">记住喜欢的每一天，也让推荐少一点重复。</view>
+  <view class="stats"><view class="card"><view class="num">{{stats.worn}}</view><view class="subtitle">累计穿搭</view></view><view class="card"><view class="num">{{stats.favorite}}</view><view class="subtitle">收藏搭配</view></view></view>
+  <view class="card calendar">
+    <view class="row between month"><view class="arrow" data-delta="-1" bindtap="shift">‹</view><view class="section-title">{{year}} 年 {{month}} 月</view><view class="arrow" data-delta="1" bindtap="shift">›</view></view>
+    <view class="week"><view wx:for="{{weekdays}}" wx:key="*this">{{item}}</view></view>
+    <view class="days"><view wx:for="{{days}}" wx:key="index" class="day {{item.hasRecord?'worn-day':''}}" data-date="{{item.date}}" bindtap="select"><text>{{item.day}}</text><view wx:if="{{item.hasRecord}}" class="mark">✦</view></view></view>
+  </view>
+  <view wx:if="{{selectedRecord}}" class="card detail"><view class="row between"><view><view class="eyebrow">{{selectedRecord.date}}</view><view class="section-title">这天穿了</view></view><view class="mini-items"><text wx:for="{{selectedRecord.outfit.items}}" wx:key="id">{{item.emoji}}</text></view></view><view class="reason">{{selectedRecord.outfit.reason}}</view><button class="ghost" bindtap="remove">删除这条记录</button></view>
+  <view wx:elif="{{!records.length}}" class="card empty">还没有穿搭记录。去“搭配灵感”选择一套，点击“今天穿这套”吧。</view>
+</view>

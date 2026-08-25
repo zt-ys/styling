@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="eyebrow">ADD A PIECE</view><view class="title">添加单品</view><view class="subtitle">拍摄平铺或悬挂的单件衣物，背景越简洁，识别越准确。</view>
+  <view class="capture {{image?'has-image':''}}" bindtap="choosePhoto">
+    <image wx:if="{{image}}" src="{{image}}" mode="aspectFit"/>
+    <view wx:else><view class="camera">⌾</view><view class="capture-title">拍照或从相册选择</view><view class="subtitle">支持衣服、鞋履、包袋和配饰</view></view>
+    <view wx:if="{{analyzing}}" class="analyzing">✦ 正在识别并移除背景…</view>
+  </view>
+  <view wx:if="{{confidence}}" class="confidence">AI 识别置信度 {{confidence}}% · 请确认以下信息</view>
+  <view class="card form">
+    <view class="field"><view class="label">单品名称</view><input value="{{name}}" placeholder="例如：米白针织衫" data-key="name" bindinput="field"/></view>
+    <view class="field"><view class="label">类别</view><picker range="{{categories}}" value="{{categoryIndex}}" bindchange="categoryChange"><view class="picker">{{categories[categoryIndex]}} <text>⌄</text></view></picker></view>
+    <view class="two"><view class="field"><view class="label">颜色</view><input value="{{color}}" placeholder="颜色" data-key="color" bindinput="field"/></view><view class="field"><view class="label">材质</view><input value="{{material}}" placeholder="材质" data-key="material" bindinput="field"/></view></view>
+    <view class="field"><view class="label">季节</view><checkbox-group bindchange="seasonsChange" class="checks"><label wx:for="{{seasons}}" wx:key="name"><checkbox value="{{item.name}}" checked="{{item.checked}}" color="#26352b"/>{{item.name}}</label></checkbox-group></view>
+    <view class="field"><view class="label">风格标签</view><input value="{{styleText}}" placeholder="用逗号分隔" data-key="styleText" bindinput="field"/></view>
+  </view>
+  <button class="primary save" bindtap="save">确认并放入衣橱</button>
+</view>

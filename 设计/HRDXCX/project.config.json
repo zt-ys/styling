@@ -1,0 +1,8 @@
+{
+  "description": "搭搭 AI 智能衣橱",
+  "miniprogramRoot": "./",
+  "setting": { "es6": true, "enhance": true, "postcss": true, "minified": true },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "ai-wardrobe"
+}

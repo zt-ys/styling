@@ -1,0 +1,4 @@
+{
+  "desc": "AI 智能衣橱页面索引",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

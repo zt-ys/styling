@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="row between"><view><view class="eyebrow">MY CLOSET</view><view class="title">数字衣橱</view></view><button class="add" bindtap="add">＋</button></view>
+  <view class="search"><text>⌕</text><input placeholder="搜索名称、颜色或材质" bindinput="search" value="{{keyword}}"/></view>
+  <view class="category-bar"><scroll-view scroll-x class="cats"><view wx:for="{{categories}}" wx:key="*this" class="pill {{category===item?'active':''}}" data-value="{{item}}" bindtap="chooseCategory">{{item}}</view></scroll-view><view class="manage" bindtap="openCategoryManager">管理</view></view>
+  <view class="row between count"><view class="section-title">{{countText}}</view><view class="subtitle">点击单品切换洗护状态</view></view>
+  <view class="grid" wx:if="{{visible.length}}">
+    <view class="item-card" wx:for="{{visible}}" wx:key="id">
+      <view class="photo" data-id="{{item.id}}" bindtap="toggleStatus">
+        <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill"/>
+        <view wx:else class="emoji">{{item.emoji}}</view>
+        <view wx:if="{{item.status!=='可穿'}}" class="status">{{item.status}}</view>
+        <view class="delete" data-id="{{item.id}}" catchtap="remove">×</view>
+      </view>
+      <view class="name">{{item.name}}</view><view class="meta">{{item.color}} · {{item.material}}</view>
+    </view>
+  </view>
+  <view wx:else class="card empty">没有找到单品，换个筛选条件试试。</view>
+  <view wx:if="{{showCategoryManager}}" class="mask" bindtap="closeCategoryManager"><view class="manager" catchtap="noop"><view class="row between"><view><view class="eyebrow">CATEGORY</view><view class="section-title">管理衣物分类</view></view><view class="close" bindtap="closeCategoryManager">×</view></view><view class="manager-tip">点击分类名称即可修改；修改后已有单品会自动同步。</view><view class="category-list"><view wx:for="{{categoryDefs}}" wx:key="name" class="category-row"><view class="category-name">{{item.name}}</view><view class="edit" data-name="{{item.name}}" bindtap="renameCategory">修改</view></view></view><view class="new-title">新增分类</view><input class="new-input" placeholder="例如：汉服、瑜伽服" value="{{newCategory}}" bindinput="newCategoryInput"/><button class="primary add-category" bindtap="addCategory">添加分类</button></view></view>
+</view>

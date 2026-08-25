@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="eyebrow">DIGITAL YOU</view><view class="title">我的形象</view><view class="subtitle">调整参数，建立一个稳定的数字模特，用于预览搭配轮廓和色彩。</view>
+  <view class="mode-switch"><view class="mode {{profile.avatarMode==='photo'?'on':''}}" data-mode="photo" bindtap="setMode">真人照片生成</view><view class="mode {{profile.avatarMode==='manual'?'on':''}}" data-mode="manual" bindtap="setMode">手动创建</view></view>
+
+  <block wx:if="{{profile.avatarMode==='photo'}}">
+    <view class="upload-head"><view class="section-title">上传三张照片</view><view class="subtitle">{{uploadCount}} / 3 已完成</view></view>
+    <view class="photo-grid">
+      <view class="photo-slot front" data-type="front" bindtap="choosePhoto">
+        <image wx:if="{{profile.avatarPhotos.front}}" src="{{profile.avatarPhotos.front}}" mode="aspectFill"/>
+        <view wx:else><view class="photo-icon">🧍</view><view class="photo-title">正面全身照</view><view class="photo-tip">正对镜头，自然站立</view></view>
+        <view wx:if="{{profile.avatarPhotos.front}}" class="photo-label">正面全身照 · 点击更换</view>
+      </view>
+      <view class="photo-slot" data-type="side" bindtap="choosePhoto">
+        <image wx:if="{{profile.avatarPhotos.side}}" src="{{profile.avatarPhotos.side}}" mode="aspectFill"/>
+        <view wx:else><view class="photo-icon small">↔</view><view class="photo-title">侧面全身照</view></view>
+        <view wx:if="{{profile.avatarPhotos.side}}" class="photo-label">侧面照</view>
+      </view>
+      <view class="photo-slot" data-type="face" bindtap="choosePhoto">
+        <image wx:if="{{profile.avatarPhotos.face}}" src="{{profile.avatarPhotos.face}}" mode="aspectFill"/>
+        <view wx:else><view class="photo-icon small">🙂</view><view class="photo-title">正面头像</view></view>
+        <view wx:if="{{profile.avatarPhotos.face}}" class="photo-label">正面头像</view>
+      </view>
+    </view>
+    <view class="privacy-tip">🔒 照片默认仅保存在本机，用于建立个人形象；你可以随时彻底删除。</view>
+    <button class="primary generate" loading="{{generating}}" disabled="{{generating || uploadCount<3}}" bindtap="generateAvatar">{{generating?'正在分析并生成…':profile.avatarGenerated?'重新生成数字人':'生成我的数字人'}}</button>
+    <view wx:if="{{profile.avatarGenerated}}" class="generated"><view class="ok">✓</view><view><view class="section-title">数字形象已建立</view><view class="subtitle">搭配页将优先使用你的真人形象预览</view></view></view>
+  </block>
+
+  <view wx:else class="model-card">
+    <view class="model tone-{{profile.avatar.tone}} build-{{profile.avatar.build}}"><view class="hair hair-{{profile.avatar.hair}}"></view><view class="face">{{profile.avatar.face===1?'•ᴗ•':profile.avatar.face===2?'◕‿◕':'•◡•'}}</view><view class="body"></view><view class="model-legs"><view></view><view></view></view></view>
+    <view class="model-actions"><view data-key="face" bindtap="changeAvatar">换脸型</view><view data-key="hair" bindtap="changeAvatar">换发型</view><view data-key="tone" bindtap="changeAvatar">换肤色</view><view data-key="build" bindtap="changeAvatar">换体型</view></view>
+  </view>
+  <view class="card form">
+    <view class="field"><view class="label">昵称</view><input value="{{profile.name}}" data-key="name" bindinput="field"/></view>
+    <view class="two"><view class="field"><view class="label">身高（cm）</view><input type="number" value="{{profile.height}}" data-key="height" bindinput="field"/></view><view class="field"><view class="label">所在城市</view><input value="{{profile.city}}" data-key="city" bindinput="field"/></view></view>
+    <view class="two"><view class="field"><view class="label">体型</view><picker range="{{bodyOptions}}" value="{{bodyIndex}}" bindchange="bodyChange"><view>{{profile.body}}⌄</view></picker></view><view class="field"><view class="label">肤色</view><picker range="{{skinOptions}}" value="{{skinIndex}}" bindchange="skinChange"><view>{{profile.skin}}⌄</view></picker></view></view>
+    <view class="field"><view class="label">偏好风格</view><view class="style-list"><view wx:for="{{styleOptions}}" wx:key="name" class="pill {{item.active?'active':''}}" data-value="{{item.name}}" bindtap="toggleStyle">{{item.name}}</view></view></view>
+  </view>
+  <button class="primary save" bindtap="save">保存我的形象</button>
+  <view class="privacy card"><view class="section-title">隐私与数据</view><view class="subtitle">形象和衣物图片仅保存在你的设备中。接入云服务后应默认使用私有存储。</view><button class="ghost" bindtap="clearAvatar">删除个人形象</button><button class="danger" bindtap="resetAll">注销并清除全部数据</button></view>
+</view>
